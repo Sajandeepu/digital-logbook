@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# SQLite DB and uploads
+logbook.db
+uploads/
+
+# OS files
+.DS_Store
+Thumbs.db

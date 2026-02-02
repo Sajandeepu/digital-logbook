@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify Logs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    {% if integrity %}
+        <h2 class="safe">✔ All logs are SAFE</h2>
+    {% else %}
+        <h2 class="danger">✖ Logs have been TAMPERED</h2>
+    {% endif %}
+    <a href="/">⬅ Back</a>
+</div>
+
+</body>
+</html>

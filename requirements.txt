@@ -1,0 +1,3 @@
+Flask>=2.2.0
+# Werkzeug and other deps will be resolved by pip
+# Optional for production: gunicorn

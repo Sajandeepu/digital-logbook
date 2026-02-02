@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Logs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="header">Log Records</div>
+
+<div class="wrapper">
+    <div class="card">
+        <h2>Audit Logs</h2>
+
+        {% for log in logs %}
+        <div class="log-card">
+            <p>{{ log.data }}</p>
+            <div class="log-meta">{{ log.time }}</div>
+
+            {% if log.file %}
+                <a href="/download/{{ log.file }}">View Attachment</a><br>
+            {% endif %}
+
+            {% if log.status == "SAFE" %}
+                <span class="safe">Integrity: SAFE</span>
+            {% else %}
+                <span class="danger">Integrity: TAMPERED</span>
+            {% endif %}
+
+            <form method="post" action="/delete/{{ log.id }}"
+                  onsubmit="return confirm('Delete this log?');">
+                <button class="delete-btn">Delete</button>
+            </form>
+        </div>
+        {% endfor %}
+
+        <br>
+        <a href="/verify">Verify Entire Logbook</a> |
+        <a href="/">Back</a>
+    </div>
+</div>
+
+</body>
+</html>

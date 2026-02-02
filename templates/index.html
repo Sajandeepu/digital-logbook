@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Logbook</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="header">Digital Logbook System</div>
+
+<div class="wrapper">
+    <div class="card">
+        <h2>Add Log Entry</h2>
+
+        <form method="post" enctype="multipart/form-data">
+            <textarea name="log" placeholder="Enter log details..." required></textarea>
+            <input type="file" name="file"><br>
+            <button class="primary-btn">Save Log</button>
+        </form>
+
+        <br>
+        <a href="/logs">View All Logs</a>
+    </div>
+</div>
+
+<div class="footer">
+    Secure Log Management • Integrity Protected
+</div>
+
+</body>
+</html>
